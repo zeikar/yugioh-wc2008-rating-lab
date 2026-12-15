@@ -38,8 +38,8 @@ jobs:
         run: pnpm build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
-      # Pages has no SPA rewrite; serving the app as the 404 page makes deep links work.
-      - run: cp dist/index.html dist/404.html
+      # Pages has no SPA rewrite, so each research page gets its own copy of the app.
+      - run: node tools/static-routes.mjs
       - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5
         with:

@@ -79,9 +79,12 @@ they can run beside other projects' emulators.
 - **Web app:** GitHub Pages at https://zeikar.dev/yugioh-wc2008-rating-lab/.
   [.github/workflows/ci.yml](.github/workflows/ci.yml) runs typecheck, lint,
   unit tests and rules tests on every pull request and push. On `main` it
-  builds with `BASE_PATH=/yugioh-wc2008-rating-lab/` and deploys to Pages. The
-  build also copies `index.html` to `404.html`, so deep links work without SPA
-  rewrites.
+  builds with `BASE_PATH=/yugioh-wc2008-rating-lab/`, runs
+  [tools/static-routes.mjs](tools/static-routes.mjs) and deploys to Pages. The
+  script gives every research page its own copy of `index.html` with its own
+  canonical link (the dashboard keeps the home page's), so deep links answer 200
+  without SPA rewrites and search engines can index them (tournament pages are
+  `noindex`). Any other path, such as a save's, opens through `404.html`.
 - **Data:** Firebase project `yugioh-wc2008-rating-lab`. Its public web config
   is in [.env.production](.env.production); Firestore security rules are what
   protect the data.

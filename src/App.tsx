@@ -11,7 +11,8 @@ import { RosterSetupPage } from './pages/RosterSetupPage'
 import { TournamentPage } from './pages/TournamentPage'
 import { TournamentsPage } from './pages/TournamentsPage'
 
-// Every dataset has the same pages (MVP §6), under its own prefix.
+// Every dataset has the same pages (MVP §6), under its own prefix. A new one also goes in
+// tools/static-routes.mjs, or its deep link answers 404.
 const PAGES = (
   <>
     <Route index element={<DashboardPage />} />
@@ -27,8 +28,8 @@ const PAGES = (
 
 export function App() {
   const { pathname, search, hash } = useLocation()
-  // GitHub Pages answers /research with a redirect to /research/, since public/research/ is a
-  // real folder. The app's paths have no trailing slash, and NavLink matches only those.
+  // GitHub Pages also serves /research/ (tools/static-routes.mjs), and older links may carry the
+  // slash. The app's paths have no trailing slash, and NavLink matches only those.
   if (pathname !== '/' && pathname.endsWith('/')) return <Navigate replace to={{ pathname: pathname.replace(/\/+$/, '') || '/', search, hash }} />
   return (
     <Layout>

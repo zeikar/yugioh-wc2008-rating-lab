@@ -378,7 +378,9 @@ Consequences:
 Navigation: **Dashboard · Duelists · Tournaments · Research · Data**, plus a
 prominent **"+ New tournament"** button, which is the main input flow and
 shows only on your own save. The header holds the switch between datasets
-(§3). Every page works the same on any dataset.
+(§3). Every page works the same on any dataset. The browser tab's title names the
+page: the duelist, a saved tournament's number, or the page's own name; the
+Dashboard's is just the app's name.
 
 ### 6.1 Dashboard
 - Counts: duelists, unlocked duelists, tournaments, matches, observations.

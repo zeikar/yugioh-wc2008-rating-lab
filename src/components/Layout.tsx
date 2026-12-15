@@ -1,8 +1,9 @@
-import { Component, type ReactNode } from 'react'
-import { Link, NavLink, useLocation } from 'react-router'
+import { Component, useEffect, type ReactNode } from 'react'
+import { Link, matchPath, NavLink, useLocation } from 'react-router'
 import { useApp } from '../app/context'
 import { RESEARCH, saveRef, switchPath } from '../app/datasets'
 import { useStartTournament } from '../app/useStartTournament'
+import type { Model } from '../domain/stats'
 import { USE_EMULATORS } from '../firebase'
 import { Empty } from './Empty'
 import { RatingMark } from './Rating'
@@ -16,10 +17,28 @@ const NAV = [
   { to: '/data', label: 'Data' },
 ]
 
+/** The page's name for the document title; null on the dashboard and where there's no such page. */
+function pageName(path: string, model: Model): string | null {
+  if (path === '/roster') return 'Roster setup'
+  const duelist = matchPath('/duelists/:id', path)
+  if (duelist) return model.duelistById.get(duelist.params.id ?? '')?.name ?? null
+  const tournament = matchPath('/tournaments/:id', path)
+  if (tournament) {
+    const saved = model.tournamentById.get(tournament.params.id ?? '')
+    // A new one is a draft until it's saved, and the model has no drafts.
+    return saved ? `Tournament #${saved.number}` : 'Tournament'
+  }
+  return NAV.find((n) => n.to !== '' && n.to === path)?.label ?? null
+}
+
 export function Layout({ children }: { children: ReactNode }) {
   const { model, user, authReady, dataset, base, profile, canEdit, signIn, signOut, pendingWrites, synced, error, dismissError, loading, loadFailed } = useApp()
   const { pathname, key: locationKey } = useLocation()
   const start = useStartTournament()
+  const page = dataset ? pageName(pathname.slice(base.length), model) : null
+  useEffect(() => {
+    document.title = page ? `${page} | WC2008 Rating Lab` : 'WC2008 Rating Lab'
+  }, [page])
   // Someone else's save isn't one of the switch's places, so it shows there by its own name,
   // never the account's (MVP §3); not until it has loaded.
   const otherSave = dataset?.kind === 'save' && dataset.uid !== user?.uid && !loading && !loadFailed ? (profile?.name ?? 'Unnamed save') : null
