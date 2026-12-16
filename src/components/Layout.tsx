@@ -153,6 +153,12 @@ export function Layout({ children }: { children: ReactNode }) {
           </PageBoundary>
         )}
       </main>
+      <footer className="mx-auto max-w-7xl px-4 pb-8 text-sm text-ink-3">
+        Made by{' '}
+        <a href="https://zeikar.dev/" className="underline hover:text-ink">
+          Singular Gadget Lab
+        </a>
+      </footer>
     </div>
   )
 }
